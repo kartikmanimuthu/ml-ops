@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import ast
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -73,6 +74,30 @@ def _first_string_arg(node: ast.Call) -> str:
 
 
 def _python_files(root: Path):
+    """Yield the ``.py`` files that belong to this project.
+
+    Prefers ``git ls-files``, because walking the filesystem picks up whatever
+    the developer happens to have lying around. A virtualenv named anything
+    other than ``venv`` puts thousands of site-packages modules into the scan
+    and the baseline comparison fails for a reason that has nothing to do with
+    the change under test.
+
+    Falls back to a filtered walk when git is unavailable or ``root`` is not a
+    repository.
+    """
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(root), "ls-files", "-z", "--", "*.py"],
+            capture_output=True,
+            check=True,
+        )
+        tracked = [root / p for p in result.stdout.decode().split("\0") if p]
+        if tracked:
+            yield from sorted(tracked)
+            return
+    except (OSError, subprocess.CalledProcessError):
+        pass
+
     for path in sorted(root.rglob("*.py")):
         if any(part in EXCLUDE_DIRS for part in path.parts):
             continue
