@@ -1,37 +1,63 @@
 #!/usr/bin/env bash
 #
-# Fails when an account-specific identifier reappears in the repository.
+# Fails when deployment-specific identifiers appear in tracked files.
 #
-# This repository was extracted from a private deployment. These strings were
-# scrubbed once; this hook is what stops them coming back.
+# This repository is a reference stack: every account-specific value belongs in
+# Pulumi config or a CLI argument, never in the source. This check enforces that
+# for the categories that actually leak — AWS account ids, real deployed
+# hostnames, developer home paths, and hardcoded credential profiles.
 #
-# Only git-tracked files are scanned. Local, gitignored state (a developer's
-# .claude/ or .venv/) is not this check's business, and scanning it produces
-# failures nobody can act on.
+# It deliberately matches CLASSES of identifier rather than a list of specific
+# strings. A denylist of real values would have to contain those values, which
+# means publishing the very thing it exists to remove.
+#
+# Only git-tracked files are scanned. A developer's gitignored local state is
+# not this check's business, and flagging it produces failures nobody can act on.
 
 set -uo pipefail
 
-PATTERN='970547372609'
-PATTERN+='|STX-CLOUD-PLATFORM'
-PATTERN+='|STX-APPLICATION-PLATFORM-NON-PROD'
-PATTERN+='|PLATFORM-ADMIN'
-PATTERN+='|stoxkart'
-PATTERN+='|HeadwearWreckerCapitolPassenger'
-PATTERN+='|nucleus-pulumi-state'
-PATTERN+='|chatbot-pulumi-state'
-PATTERN+='|/Users/[a-z]'
-PATTERN+='|/home/[a-z]'
+# AWS-owned public registries. These are account ids, but they are AWS's own and
+# are meant to appear in source.
+ALLOWED_ACCOUNTS='763104351884'   # Deep Learning Containers
+
+PATTERNS=(
+  # AWS account id: 12 consecutive digits.
+  '\b[0-9]{12}\b'
+  # A real deployed load balancer, i.e. someone pasted their own endpoint.
+  '[a-z0-9-]+\.[a-z0-9-]+\.elb\.amazonaws\.com'
+  # Developer home directories.
+  '/Users/[a-z]'
+  '/home/[a-z]'
+  # A credential profile baked into a command instead of taken from config.
+  # Narrowed to values carrying two or more capitals, which is what real SSO
+  # profile names look like (PLATFORM-ADMIN, ACME-PROD). Without that, this
+  # fires on the `--profile my-profile` placeholders in our own --help text,
+  # and a check that flags its own documentation gets switched off.
+  '--profile[= ][A-Za-z0-9_-]*[A-Z]{2,}[A-Za-z0-9_-]*'
+)
 
 SELF="tools/$(basename "$0")"
+STATUS=0
 
-# -I skips binaries; -z/-Z pairing keeps paths with spaces intact.
-if git ls-files -z \
-     | grep -zZv "^${SELF}$" \
-     | xargs -0 grep -In -E "$PATTERN" -- ; then
+for pattern in "${PATTERNS[@]}"; do
+  hits=$(
+    git ls-files -z \
+      | grep -zZv "^${SELF}$" \
+      | xargs -0 grep -InE -e "$pattern" -- 2>/dev/null \
+      | grep -vE "$ALLOWED_ACCOUNTS"
+  )
+  if [ -n "$hits" ]; then
+    echo "$hits"
+    STATUS=1
+  fi
+done
+
+if [ "$STATUS" -ne 0 ]; then
   echo
-  echo "ERROR: account-specific identifiers found above. These must not be committed."
-  echo "If a match is a false positive, narrow the pattern in ${SELF} rather than deleting it."
+  echo "ERROR: deployment-specific identifiers found above."
+  echo "Move the value into Pulumi config or a CLI argument. If a match is a"
+  echo "genuine false positive, narrow the pattern in ${SELF}."
   exit 1
 fi
 
-echo "OK: no forbidden identifiers in tracked files"
+echo "OK: no deployment-specific identifiers in tracked files"
