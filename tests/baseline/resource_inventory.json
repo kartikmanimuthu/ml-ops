@@ -1,0 +1,807 @@
+{
+  "resources": [
+    {
+      "ctor": "aws.appautoscaling.Policy",
+      "logical_name": "langfuse-web-cpu-scaling"
+    },
+    {
+      "ctor": "aws.appautoscaling.Target",
+      "logical_name": "langfuse-web-scaling-target"
+    },
+    {
+      "ctor": "aws.autoscaling.Group",
+      "logical_name": "llm-powerhouse-gpu-ondemand-asg"
+    },
+    {
+      "ctor": "aws.autoscaling.Group",
+      "logical_name": "llm-powerhouse-gpu-spot-asg"
+    },
+    {
+      "ctor": "aws.cloudwatch.Dashboard",
+      "logical_name": "llm-powerhouse-dashboard"
+    },
+    {
+      "ctor": "aws.cloudwatch.EventRule",
+      "logical_name": "spot-interruption-rule"
+    },
+    {
+      "ctor": "aws.cloudwatch.EventRule",
+      "logical_name": "spot-switcher-rule"
+    },
+    {
+      "ctor": "aws.cloudwatch.EventTarget",
+      "logical_name": "spot-interruption-target"
+    },
+    {
+      "ctor": "aws.cloudwatch.EventTarget",
+      "logical_name": "spot-switcher-target"
+    },
+    {
+      "ctor": "aws.cloudwatch.LogGroup",
+      "logical_name": "custom-gemma-4-log-group"
+    },
+    {
+      "ctor": "aws.cloudwatch.LogGroup",
+      "logical_name": "gemma-4-it-log-group"
+    },
+    {
+      "ctor": "aws.cloudwatch.LogGroup",
+      "logical_name": "langfuse-clickhouse-log-group"
+    },
+    {
+      "ctor": "aws.cloudwatch.LogGroup",
+      "logical_name": "langfuse-web-log-group"
+    },
+    {
+      "ctor": "aws.cloudwatch.LogGroup",
+      "logical_name": "langfuse-worker-log-group"
+    },
+    {
+      "ctor": "aws.cloudwatch.LogGroup",
+      "logical_name": "litellm-log-group"
+    },
+    {
+      "ctor": "aws.cloudwatch.MetricAlarm",
+      "logical_name": "5xx-errors-alarm"
+    },
+    {
+      "ctor": "aws.cloudwatch.MetricAlarm",
+      "logical_name": "high-cpu-alarm"
+    },
+    {
+      "ctor": "aws.cloudwatch.MetricAlarm",
+      "logical_name": "high-latency-alarm"
+    },
+    {
+      "ctor": "aws.cloudwatch.MetricAlarm",
+      "logical_name": "unhealthy-hosts-alarm"
+    },
+    {
+      "ctor": "aws.ec2.Instance",
+      "logical_name": "llm-powerhouse-bastion"
+    },
+    {
+      "ctor": "aws.ec2.LaunchTemplate",
+      "logical_name": "llm-powerhouse-gpu-lt"
+    },
+    {
+      "ctor": "aws.ec2.SecurityGroup",
+      "logical_name": "bastion-sg"
+    },
+    {
+      "ctor": "aws.ec2.SecurityGroup",
+      "logical_name": "clickhouse-client-sg"
+    },
+    {
+      "ctor": "aws.ec2.SecurityGroup",
+      "logical_name": "clickhouse-server-sg"
+    },
+    {
+      "ctor": "aws.ec2.SecurityGroup",
+      "logical_name": "efs-sg"
+    },
+    {
+      "ctor": "aws.ec2.SecurityGroup",
+      "logical_name": "gpu-ecs-sg"
+    },
+    {
+      "ctor": "aws.ec2.SecurityGroup",
+      "logical_name": "internal-alb-sg"
+    },
+    {
+      "ctor": "aws.ec2.SecurityGroup",
+      "logical_name": "langfuse-alb-sg"
+    },
+    {
+      "ctor": "aws.ec2.SecurityGroup",
+      "logical_name": "langfuse-efs-sg"
+    },
+    {
+      "ctor": "aws.ec2.SecurityGroup",
+      "logical_name": "langfuse-elasticache-sg"
+    },
+    {
+      "ctor": "aws.ec2.SecurityGroup",
+      "logical_name": "langfuse-web-sg"
+    },
+    {
+      "ctor": "aws.ec2.SecurityGroup",
+      "logical_name": "langfuse-worker-sg"
+    },
+    {
+      "ctor": "aws.ec2.SecurityGroup",
+      "logical_name": "litellm-sg"
+    },
+    {
+      "ctor": "aws.ec2.SecurityGroup",
+      "logical_name": "public-alb-sg"
+    },
+    {
+      "ctor": "aws.ec2.SecurityGroup",
+      "logical_name": "rds-sg"
+    },
+    {
+      "ctor": "aws.ec2.SecurityGroupRule",
+      "logical_name": "rds-sg-langfuse-web-ingress"
+    },
+    {
+      "ctor": "aws.ec2.SecurityGroupRule",
+      "logical_name": "rds-sg-langfuse-worker-ingress"
+    },
+    {
+      "ctor": "aws.ecr.LifecyclePolicy",
+      "logical_name": "<dynamic>"
+    },
+    {
+      "ctor": "aws.ecr.Repository",
+      "logical_name": "<dynamic>"
+    },
+    {
+      "ctor": "aws.ecr.Repository",
+      "logical_name": "<dynamic>"
+    },
+    {
+      "ctor": "aws.ecs.CapacityProvider",
+      "logical_name": "llm-powerhouse-gpu-ondemand-cp"
+    },
+    {
+      "ctor": "aws.ecs.CapacityProvider",
+      "logical_name": "llm-powerhouse-gpu-spot-cp"
+    },
+    {
+      "ctor": "aws.ecs.Cluster",
+      "logical_name": "langfuse-cluster"
+    },
+    {
+      "ctor": "aws.ecs.Cluster",
+      "logical_name": "llm-powerhouse-gpu-cluster"
+    },
+    {
+      "ctor": "aws.ecs.Cluster",
+      "logical_name": "llm-powerhouse-litellm-cluster"
+    },
+    {
+      "ctor": "aws.ecs.ClusterCapacityProviders",
+      "logical_name": "llm-powerhouse-gpu-cluster-cps"
+    },
+    {
+      "ctor": "aws.ecs.Service",
+      "logical_name": "langfuse-clickhouse"
+    },
+    {
+      "ctor": "aws.ecs.Service",
+      "logical_name": "langfuse-web"
+    },
+    {
+      "ctor": "aws.ecs.Service",
+      "logical_name": "langfuse-worker"
+    },
+    {
+      "ctor": "aws.ecs.Service",
+      "logical_name": "llm-powerhouse-custom-gemma-4"
+    },
+    {
+      "ctor": "aws.ecs.Service",
+      "logical_name": "llm-powerhouse-gemma-4-it"
+    },
+    {
+      "ctor": "aws.ecs.Service",
+      "logical_name": "llm-powerhouse-litellm"
+    },
+    {
+      "ctor": "aws.ecs.TaskDefinition",
+      "logical_name": "custom-gemma-4-task-def"
+    },
+    {
+      "ctor": "aws.ecs.TaskDefinition",
+      "logical_name": "gemma-4-it-task-def"
+    },
+    {
+      "ctor": "aws.ecs.TaskDefinition",
+      "logical_name": "langfuse-clickhouse-task-def"
+    },
+    {
+      "ctor": "aws.ecs.TaskDefinition",
+      "logical_name": "langfuse-web-task-def"
+    },
+    {
+      "ctor": "aws.ecs.TaskDefinition",
+      "logical_name": "langfuse-worker-task-def"
+    },
+    {
+      "ctor": "aws.ecs.TaskDefinition",
+      "logical_name": "litellm-task-def"
+    },
+    {
+      "ctor": "aws.efs.AccessPoint",
+      "logical_name": "custom-gemma-4-cache-ap"
+    },
+    {
+      "ctor": "aws.efs.AccessPoint",
+      "logical_name": "gemma-4-it-cache-ap"
+    },
+    {
+      "ctor": "aws.efs.AccessPoint",
+      "logical_name": "langfuse-clickhouse-ap"
+    },
+    {
+      "ctor": "aws.efs.FileSystem",
+      "logical_name": "langfuse-clickhouse-efs"
+    },
+    {
+      "ctor": "aws.efs.FileSystem",
+      "logical_name": "llm-powerhouse-efs"
+    },
+    {
+      "ctor": "aws.efs.MountTarget",
+      "logical_name": "<dynamic>"
+    },
+    {
+      "ctor": "aws.efs.MountTarget",
+      "logical_name": "<dynamic>"
+    },
+    {
+      "ctor": "aws.elasticache.ReplicationGroup",
+      "logical_name": "langfuse-cache"
+    },
+    {
+      "ctor": "aws.elasticache.SubnetGroup",
+      "logical_name": "langfuse-cache-subnet-group"
+    },
+    {
+      "ctor": "aws.iam.InstanceProfile",
+      "logical_name": "bastion-instance-profile"
+    },
+    {
+      "ctor": "aws.iam.InstanceProfile",
+      "logical_name": "ecs-instance-profile"
+    },
+    {
+      "ctor": "aws.iam.Role",
+      "logical_name": "bastion-role"
+    },
+    {
+      "ctor": "aws.iam.Role",
+      "logical_name": "custom-vllm-task-role"
+    },
+    {
+      "ctor": "aws.iam.Role",
+      "logical_name": "ecs-execution-role"
+    },
+    {
+      "ctor": "aws.iam.Role",
+      "logical_name": "ecs-instance-role"
+    },
+    {
+      "ctor": "aws.iam.Role",
+      "logical_name": "ecs-task-role"
+    },
+    {
+      "ctor": "aws.iam.Role",
+      "logical_name": "langfuse-clickhouse-task-role"
+    },
+    {
+      "ctor": "aws.iam.Role",
+      "logical_name": "langfuse-execution-role"
+    },
+    {
+      "ctor": "aws.iam.Role",
+      "logical_name": "langfuse-task-role"
+    },
+    {
+      "ctor": "aws.iam.Role",
+      "logical_name": "litellm-execution-role"
+    },
+    {
+      "ctor": "aws.iam.Role",
+      "logical_name": "litellm-task-role"
+    },
+    {
+      "ctor": "aws.iam.Role",
+      "logical_name": "spot-termination-lambda-role"
+    },
+    {
+      "ctor": "aws.iam.RolePolicy",
+      "logical_name": "bastion-ecr-policy"
+    },
+    {
+      "ctor": "aws.iam.RolePolicy",
+      "logical_name": "bastion-s3-policy"
+    },
+    {
+      "ctor": "aws.iam.RolePolicy",
+      "logical_name": "bastion-ssm-policy"
+    },
+    {
+      "ctor": "aws.iam.RolePolicy",
+      "logical_name": "custom-vllm-task-efs-policy"
+    },
+    {
+      "ctor": "aws.iam.RolePolicy",
+      "logical_name": "custom-vllm-task-s3-policy"
+    },
+    {
+      "ctor": "aws.iam.RolePolicy",
+      "logical_name": "execution-role-ecs-policy"
+    },
+    {
+      "ctor": "aws.iam.RolePolicy",
+      "logical_name": "execution-role-secrets-policy"
+    },
+    {
+      "ctor": "aws.iam.RolePolicy",
+      "logical_name": "instance-role-cloudwatch-policy"
+    },
+    {
+      "ctor": "aws.iam.RolePolicy",
+      "logical_name": "instance-role-ecs-policy"
+    },
+    {
+      "ctor": "aws.iam.RolePolicy",
+      "logical_name": "instance-role-ssm-policy"
+    },
+    {
+      "ctor": "aws.iam.RolePolicy",
+      "logical_name": "langfuse-clickhouse-task-efs-policy"
+    },
+    {
+      "ctor": "aws.iam.RolePolicy",
+      "logical_name": "langfuse-clickhouse-task-secrets-policy"
+    },
+    {
+      "ctor": "aws.iam.RolePolicy",
+      "logical_name": "langfuse-execution-ecs-policy"
+    },
+    {
+      "ctor": "aws.iam.RolePolicy",
+      "logical_name": "langfuse-execution-secrets-policy"
+    },
+    {
+      "ctor": "aws.iam.RolePolicy",
+      "logical_name": "langfuse-task-s3-policy"
+    },
+    {
+      "ctor": "aws.iam.RolePolicy",
+      "logical_name": "langfuse-task-secrets-policy"
+    },
+    {
+      "ctor": "aws.iam.RolePolicy",
+      "logical_name": "litellm-execution-ecs-policy"
+    },
+    {
+      "ctor": "aws.iam.RolePolicy",
+      "logical_name": "litellm-execution-secrets-policy"
+    },
+    {
+      "ctor": "aws.iam.RolePolicy",
+      "logical_name": "spot-termination-lambda-policy"
+    },
+    {
+      "ctor": "aws.iam.RolePolicy",
+      "logical_name": "task-role-efs-policy"
+    },
+    {
+      "ctor": "aws.lambda_.Function",
+      "logical_name": "spot-drain-lambda"
+    },
+    {
+      "ctor": "aws.lambda_.Function",
+      "logical_name": "spot-switcher-lambda"
+    },
+    {
+      "ctor": "aws.lambda_.Permission",
+      "logical_name": "spot-drain-lambda-permission"
+    },
+    {
+      "ctor": "aws.lambda_.Permission",
+      "logical_name": "spot-switcher-lambda-permission"
+    },
+    {
+      "ctor": "aws.lb.Listener",
+      "logical_name": "internal-listener-8000"
+    },
+    {
+      "ctor": "aws.lb.Listener",
+      "logical_name": "internal-listener-8001"
+    },
+    {
+      "ctor": "aws.lb.Listener",
+      "logical_name": "langfuse-listener-80"
+    },
+    {
+      "ctor": "aws.lb.Listener",
+      "logical_name": "public-listener-80"
+    },
+    {
+      "ctor": "aws.lb.LoadBalancer",
+      "logical_name": "internal-alb"
+    },
+    {
+      "ctor": "aws.lb.LoadBalancer",
+      "logical_name": "langfuse-alb"
+    },
+    {
+      "ctor": "aws.lb.LoadBalancer",
+      "logical_name": "public-alb"
+    },
+    {
+      "ctor": "aws.lb.TargetGroup",
+      "logical_name": "custom-gemma-4-tg"
+    },
+    {
+      "ctor": "aws.lb.TargetGroup",
+      "logical_name": "gemma-4-it-tg"
+    },
+    {
+      "ctor": "aws.lb.TargetGroup",
+      "logical_name": "langfuse-web-tg"
+    },
+    {
+      "ctor": "aws.lb.TargetGroup",
+      "logical_name": "litellm-tg"
+    },
+    {
+      "ctor": "aws.rds.Instance",
+      "logical_name": "llm-powerhouse-postgres"
+    },
+    {
+      "ctor": "aws.rds.SubnetGroup",
+      "logical_name": "llm-powerhouse-db-subnet-group"
+    },
+    {
+      "ctor": "aws.s3.BucketPublicAccessBlock",
+      "logical_name": "<dynamic>"
+    },
+    {
+      "ctor": "aws.s3.BucketPublicAccessBlock",
+      "logical_name": "model-bucket-public-access-block"
+    },
+    {
+      "ctor": "aws.s3.BucketServerSideEncryptionConfigurationV2",
+      "logical_name": "<dynamic>"
+    },
+    {
+      "ctor": "aws.s3.BucketServerSideEncryptionConfigurationV2",
+      "logical_name": "model-bucket-sse"
+    },
+    {
+      "ctor": "aws.s3.BucketV2",
+      "logical_name": "<dynamic>"
+    },
+    {
+      "ctor": "aws.s3.BucketV2",
+      "logical_name": "model-weights-bucket"
+    },
+    {
+      "ctor": "aws.secretsmanager.Secret",
+      "logical_name": "hf-token-secret"
+    },
+    {
+      "ctor": "aws.secretsmanager.Secret",
+      "logical_name": "langfuse-clickhouse-password-secret"
+    },
+    {
+      "ctor": "aws.secretsmanager.Secret",
+      "logical_name": "langfuse-db-url-secret"
+    },
+    {
+      "ctor": "aws.secretsmanager.Secret",
+      "logical_name": "langfuse-encryption-key-secret"
+    },
+    {
+      "ctor": "aws.secretsmanager.Secret",
+      "logical_name": "langfuse-nextauth-secret"
+    },
+    {
+      "ctor": "aws.secretsmanager.Secret",
+      "logical_name": "langfuse-salt-secret"
+    },
+    {
+      "ctor": "aws.secretsmanager.Secret",
+      "logical_name": "litellm-db-secret"
+    },
+    {
+      "ctor": "aws.secretsmanager.Secret",
+      "logical_name": "litellm-master-key-secret"
+    },
+    {
+      "ctor": "aws.secretsmanager.Secret",
+      "logical_name": "litellm-salt-key-secret"
+    },
+    {
+      "ctor": "aws.secretsmanager.SecretVersion",
+      "logical_name": "hf-token-secret-version"
+    },
+    {
+      "ctor": "aws.secretsmanager.SecretVersion",
+      "logical_name": "langfuse-clickhouse-password-version"
+    },
+    {
+      "ctor": "aws.secretsmanager.SecretVersion",
+      "logical_name": "langfuse-db-url-secret-version"
+    },
+    {
+      "ctor": "aws.secretsmanager.SecretVersion",
+      "logical_name": "langfuse-encryption-key-version"
+    },
+    {
+      "ctor": "aws.secretsmanager.SecretVersion",
+      "logical_name": "langfuse-nextauth-secret-version"
+    },
+    {
+      "ctor": "aws.secretsmanager.SecretVersion",
+      "logical_name": "langfuse-salt-secret-version"
+    },
+    {
+      "ctor": "aws.secretsmanager.SecretVersion",
+      "logical_name": "litellm-db-secret-version"
+    },
+    {
+      "ctor": "aws.secretsmanager.SecretVersion",
+      "logical_name": "litellm-master-key-version"
+    },
+    {
+      "ctor": "aws.secretsmanager.SecretVersion",
+      "logical_name": "litellm-salt-key-version"
+    },
+    {
+      "ctor": "aws.servicediscovery.PrivateDnsNamespace",
+      "logical_name": "langfuse-dns-namespace"
+    },
+    {
+      "ctor": "aws.servicediscovery.Service",
+      "logical_name": "langfuse-clickhouse-discovery"
+    },
+    {
+      "ctor": "aws.sns.Topic",
+      "logical_name": "llm-powerhouse-alarms-topic"
+    },
+    {
+      "ctor": "awsx.ec2.Vpc",
+      "logical_name": "llm-powerhouse-vpc"
+    },
+    {
+      "ctor": "command.local.Command",
+      "logical_name": "<dynamic>"
+    },
+    {
+      "ctor": "docker.Image",
+      "logical_name": "litellm-proxy-image"
+    },
+    {
+      "ctor": "random.RandomPassword",
+      "logical_name": "langfuse-clickhouse-password-rand"
+    },
+    {
+      "ctor": "random.RandomPassword",
+      "logical_name": "langfuse-encryption-rand"
+    },
+    {
+      "ctor": "random.RandomPassword",
+      "logical_name": "langfuse-nextauth-rand"
+    },
+    {
+      "ctor": "random.RandomPassword",
+      "logical_name": "langfuse-salt-rand"
+    }
+  ],
+  "exports": [
+    "bastion_instance_id",
+    "bastion_ssm_command",
+    "custom_gemma_4_ecr_url",
+    "custom_vllm_endpoint",
+    "ecr_login_command",
+    "ecr_push_custom_gemma_4",
+    "ecr_push_gemma_4_it",
+    "efs_filesystem_id",
+    "gemma_4_it_ecr_url",
+    "gpu_ami_id",
+    "gpu_cluster_name",
+    "internal_alb_dns_name",
+    "langfuse_clickhouse_dns",
+    "langfuse_cluster_name",
+    "langfuse_elasticache_endpoint",
+    "langfuse_url",
+    "litellm_cluster_name",
+    "litellm_ecr_url",
+    "litellm_endpoint",
+    "log_group_custom_gemma_4",
+    "log_group_gemma_4_it",
+    "log_group_langfuse_clickhouse",
+    "log_group_langfuse_web",
+    "log_group_langfuse_worker",
+    "log_group_litellm",
+    "model_s3_bucket",
+    "model_s3_upload_path",
+    "public_alb_dns_name",
+    "rds_endpoint",
+    "sns_alarms_topic_arn",
+    "vllm_base_endpoint",
+    "vpc_id"
+  ],
+  "arg_types": [
+    "aws.appautoscaling.PolicyTargetTrackingScalingPolicyConfigurationArgs",
+    "aws.appautoscaling.PolicyTargetTrackingScalingPolicyConfigurationPredefinedMetricSpecificationArgs",
+    "aws.autoscaling.GroupLaunchTemplateArgs",
+    "aws.autoscaling.GroupMixedInstancesPolicyArgs",
+    "aws.autoscaling.GroupMixedInstancesPolicyInstancesDistributionArgs",
+    "aws.autoscaling.GroupMixedInstancesPolicyLaunchTemplateArgs",
+    "aws.autoscaling.GroupMixedInstancesPolicyLaunchTemplateLaunchTemplateSpecificationArgs",
+    "aws.autoscaling.GroupMixedInstancesPolicyLaunchTemplateOverrideArgs",
+    "aws.autoscaling.GroupTagArgs",
+    "aws.autoscaling.GroupTagArgs",
+    "aws.autoscaling.GroupTagArgs",
+    "aws.autoscaling.GroupTagArgs",
+    "aws.autoscaling.GroupTagArgs",
+    "aws.autoscaling.GroupTagArgs",
+    "aws.autoscaling.GroupTagArgs",
+    "aws.autoscaling.GroupTagArgs",
+    "aws.ec2.InstanceMetadataOptionsArgs",
+    "aws.ec2.InstanceRootBlockDeviceArgs",
+    "aws.ec2.LaunchTemplateBlockDeviceMappingArgs",
+    "aws.ec2.LaunchTemplateBlockDeviceMappingEbsArgs",
+    "aws.ec2.LaunchTemplateIamInstanceProfileArgs",
+    "aws.ec2.LaunchTemplateMetadataOptionsArgs",
+    "aws.ec2.LaunchTemplateMonitoringArgs",
+    "aws.ec2.LaunchTemplateTagSpecificationArgs",
+    "aws.ec2.LaunchTemplateTagSpecificationArgs",
+    "aws.ec2.SecurityGroupEgressArgs",
+    "aws.ec2.SecurityGroupEgressArgs",
+    "aws.ec2.SecurityGroupEgressArgs",
+    "aws.ec2.SecurityGroupEgressArgs",
+    "aws.ec2.SecurityGroupEgressArgs",
+    "aws.ec2.SecurityGroupEgressArgs",
+    "aws.ec2.SecurityGroupEgressArgs",
+    "aws.ec2.SecurityGroupEgressArgs",
+    "aws.ec2.SecurityGroupEgressArgs",
+    "aws.ec2.SecurityGroupEgressArgs",
+    "aws.ec2.SecurityGroupIngressArgs",
+    "aws.ec2.SecurityGroupIngressArgs",
+    "aws.ec2.SecurityGroupIngressArgs",
+    "aws.ec2.SecurityGroupIngressArgs",
+    "aws.ec2.SecurityGroupIngressArgs",
+    "aws.ec2.SecurityGroupIngressArgs",
+    "aws.ec2.SecurityGroupIngressArgs",
+    "aws.ec2.SecurityGroupIngressArgs",
+    "aws.ec2.SecurityGroupIngressArgs",
+    "aws.ec2.SecurityGroupIngressArgs",
+    "aws.ec2.SecurityGroupIngressArgs",
+    "aws.ec2.SecurityGroupIngressArgs",
+    "aws.ec2.SecurityGroupIngressArgs",
+    "aws.ec2.SecurityGroupIngressArgs",
+    "aws.ecr.RepositoryImageScanningConfigurationArgs",
+    "aws.ecr.RepositoryImageScanningConfigurationArgs",
+    "aws.ecs.CapacityProviderAutoScalingGroupProviderArgs",
+    "aws.ecs.CapacityProviderAutoScalingGroupProviderArgs",
+    "aws.ecs.CapacityProviderAutoScalingGroupProviderManagedScalingArgs",
+    "aws.ecs.CapacityProviderAutoScalingGroupProviderManagedScalingArgs",
+    "aws.ecs.ClusterCapacityProvidersDefaultCapacityProviderStrategyArgs",
+    "aws.ecs.ClusterCapacityProvidersDefaultCapacityProviderStrategyArgs",
+    "aws.ecs.ClusterSettingArgs",
+    "aws.ecs.ClusterSettingArgs",
+    "aws.ecs.ClusterSettingArgs",
+    "aws.ecs.ServiceCapacityProviderStrategyArgs",
+    "aws.ecs.ServiceCapacityProviderStrategyArgs",
+    "aws.ecs.ServiceDeploymentCircuitBreakerArgs",
+    "aws.ecs.ServiceDeploymentCircuitBreakerArgs",
+    "aws.ecs.ServiceDeploymentCircuitBreakerArgs",
+    "aws.ecs.ServiceDeploymentCircuitBreakerArgs",
+    "aws.ecs.ServiceDeploymentCircuitBreakerArgs",
+    "aws.ecs.ServiceDeploymentCircuitBreakerArgs",
+    "aws.ecs.ServiceLoadBalancerArgs",
+    "aws.ecs.ServiceLoadBalancerArgs",
+    "aws.ecs.ServiceLoadBalancerArgs",
+    "aws.ecs.ServiceLoadBalancerArgs",
+    "aws.ecs.ServiceNetworkConfigurationArgs",
+    "aws.ecs.ServiceNetworkConfigurationArgs",
+    "aws.ecs.ServiceNetworkConfigurationArgs",
+    "aws.ecs.ServiceNetworkConfigurationArgs",
+    "aws.ecs.ServiceOrderedPlacementStrategyArgs",
+    "aws.ecs.ServiceOrderedPlacementStrategyArgs",
+    "aws.ecs.ServiceServiceRegistriesArgs",
+    "aws.ecs.TaskDefinitionVolumeArgs",
+    "aws.ecs.TaskDefinitionVolumeArgs",
+    "aws.ecs.TaskDefinitionVolumeArgs",
+    "aws.ecs.TaskDefinitionVolumeEfsVolumeConfigurationArgs",
+    "aws.ecs.TaskDefinitionVolumeEfsVolumeConfigurationArgs",
+    "aws.ecs.TaskDefinitionVolumeEfsVolumeConfigurationArgs",
+    "aws.ecs.TaskDefinitionVolumeEfsVolumeConfigurationAuthorizationConfigArgs",
+    "aws.ecs.TaskDefinitionVolumeEfsVolumeConfigurationAuthorizationConfigArgs",
+    "aws.ecs.TaskDefinitionVolumeEfsVolumeConfigurationAuthorizationConfigArgs",
+    "aws.efs.AccessPointPosixUserArgs",
+    "aws.efs.AccessPointPosixUserArgs",
+    "aws.efs.AccessPointPosixUserArgs",
+    "aws.efs.AccessPointRootDirectoryArgs",
+    "aws.efs.AccessPointRootDirectoryArgs",
+    "aws.efs.AccessPointRootDirectoryArgs",
+    "aws.efs.AccessPointRootDirectoryCreationInfoArgs",
+    "aws.efs.AccessPointRootDirectoryCreationInfoArgs",
+    "aws.efs.AccessPointRootDirectoryCreationInfoArgs",
+    "aws.efs.FileSystemLifecyclePolicyArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementArgs",
+    "aws.iam.GetPolicyDocumentStatementPrincipalArgs",
+    "aws.iam.GetPolicyDocumentStatementPrincipalArgs",
+    "aws.iam.GetPolicyDocumentStatementPrincipalArgs",
+    "aws.iam.GetPolicyDocumentStatementPrincipalArgs",
+    "aws.lambda_.FunctionEnvironmentArgs",
+    "aws.lambda_.FunctionEnvironmentArgs",
+    "aws.lb.ListenerDefaultActionArgs",
+    "aws.lb.ListenerDefaultActionArgs",
+    "aws.lb.ListenerDefaultActionArgs",
+    "aws.lb.ListenerDefaultActionArgs",
+    "aws.lb.TargetGroupHealthCheckArgs",
+    "aws.lb.TargetGroupHealthCheckArgs",
+    "aws.s3.BucketServerSideEncryptionConfigurationV2RuleApplyServerSideEncryptionByDefaultArgs",
+    "aws.s3.BucketServerSideEncryptionConfigurationV2RuleApplyServerSideEncryptionByDefaultArgs",
+    "aws.s3.BucketServerSideEncryptionConfigurationV2RuleArgs",
+    "aws.s3.BucketServerSideEncryptionConfigurationV2RuleArgs",
+    "aws.servicediscovery.ServiceDnsConfigArgs",
+    "aws.servicediscovery.ServiceDnsConfigDnsRecordArgs",
+    "aws.servicediscovery.ServiceHealthCheckCustomConfigArgs",
+    "awsx.ec2.NatGatewayConfigurationArgs",
+    "awsx.ec2.SubnetSpecArgs",
+    "awsx.ec2.SubnetSpecArgs",
+    "awsx.ec2.SubnetSpecArgs",
+    "awsx.ec2.VpcArgs",
+    "docker.DockerBuildArgs",
+    "docker.RegistryArgs"
+  ]
+}

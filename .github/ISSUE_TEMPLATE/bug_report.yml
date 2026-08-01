@@ -1,0 +1,59 @@
+name: Bug report
+description: Something in the stack does not behave as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please redact account IDs, ARNs, bucket names and endpoint hostnames
+        from anything you paste.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and output
+      description: The exact command you ran and the error it produced.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: region
+    attributes:
+      label: AWS region
+      placeholder: us-east-1
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      description: "Output of: pulumi version && python --version && pip show pulumi-aws | grep Version"
+      render: shell
+    validations:
+      required: true
+  - type: dropdown
+    id: layer
+    attributes:
+      label: Which layer
+      options:
+        - platform (VPC, IAM, secrets, RDS, ECR, S3, bastion)
+        - inference (vLLM, GPU cluster, ALBs, spot)
+        - gateway (LiteLLM)
+        - observability (Langfuse, CloudWatch)
+        - not sure
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I ran `make check` and it passes on an unmodified checkout
+        - label: I have redacted account IDs, ARNs and hostnames
+          required: true

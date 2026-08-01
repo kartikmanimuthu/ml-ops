@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Pulumi
+.pulumi/
+Pulumi.*.yaml
+!Pulumi.example.yaml
+
+# Local agent/editor state
+.claude/
+.vscode/
+.idea/
+
+# ML artifacts
+checkpoints/
+outputs/
+results/
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.tar.gz
+
+# OS
+.DS_Store
+Thumbs.db

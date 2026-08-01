@@ -1,0 +1,32 @@
+name: Feature request
+description: Suggest a change to the stack
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you unable to do today? Describe the problem before the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Does this change the deployed resource graph?
+      description: Anything that adds, removes or renames an AWS resource needs the inventory baseline regenerated.
+      options:
+        - "Yes — adds, removes or renames resources"
+        - "No — docs, tooling or refactoring only"
+        - "Not sure"
+    validations:
+      required: true

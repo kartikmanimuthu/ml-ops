@@ -1,0 +1,60 @@
+# Copy to Pulumi.<your-stack>.yaml, then set the secret separately:
+#   pulumi config set --secret llm-powerhouse:hfToken hf_...
+#
+# Pulumi.<stack>.yaml is gitignored on purpose. It carries an encryptionsalt
+# and secret ciphertext, neither of which belongs in a public repository.
+
+config:
+  # Required. No default — a region default that disagrees with where you
+  # actually deploy is worse than an explicit error.
+  aws:region: us-east-1
+
+  # Optional. Omit entirely when using environment credentials.
+  # aws:profile: my-sso-profile
+
+  # --- Inference ---
+  llm-powerhouse:model: google/gemma-4-E4B-it
+  llm-powerhouse:instanceType: g5.2xlarge
+  llm-powerhouse:gpuCount: "1"
+  llm-powerhouse:maxModelLen: "8192"
+  llm-powerhouse:gpuMemoryUtilization: "0.90"
+  llm-powerhouse:minCapacity: "0"
+  llm-powerhouse:desiredCapacity: "1"
+  llm-powerhouse:maxCapacity: "3"
+  llm-powerhouse:rootVolumeSizeGb: "100"
+
+  # Leave unset to auto-detect the ECS GPU-optimized AMI from SSM.
+  # llm-powerhouse:amiId: ami-xxxxxxxx
+
+  # Spot cuts GPU cost substantially; the stack ships a termination handler.
+  llm-powerhouse:useSpot: "false"
+  llm-powerhouse:onDemandBaseCapacity: "0"
+
+  # --- Optional second service, serving your own weights from S3 ---
+  # Upload a .tar.gz that extracts to modelDir, then point these at it.
+  llm-powerhouse:customModelS3Key: models/custom-model.tar.gz
+  llm-powerhouse:servedModelName: custom-model
+  llm-powerhouse:modelDir: /models/custom-model
+
+  # --- Storage ---
+  llm-powerhouse:efsPerformanceMode: generalPurpose
+  llm-powerhouse:efsThroughputMode: elastic
+
+  # --- Gateway ---
+  llm-powerhouse:litellmTaskCpu: "1024"
+  llm-powerhouse:litellmTaskMemory: "2048"
+  llm-powerhouse:dbInstanceClass: db.t3.medium
+
+  # --- Observability ---
+  llm-powerhouse:langfuseWebCpu: "2048"
+  llm-powerhouse:langfuseWebMemory: "4096"
+  llm-powerhouse:langfuseWorkerCpu: "2048"
+  llm-powerhouse:langfuseWorkerMemory: "4096"
+  llm-powerhouse:clickhouseCpu: "1024"
+  llm-powerhouse:clickhouseMemory: "8192"
+  llm-powerhouse:elasticacheNodeType: cache.t3.small
+
+  # --- Tagging (applied to every resource) ---
+  llm-powerhouse:environment: non-prod
+  llm-powerhouse:team: ml-ops
+  llm-powerhouse:costCenter: platform-ai

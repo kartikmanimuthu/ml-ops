@@ -1,0 +1,16 @@
+model_list:
+  - model_name: llm-powerhouse-custom-gemma-4
+    litellm_params:
+      model: openai/llm-powerhouse-custom-gemma-4
+      api_base: http://INTERNAL_ALB_DNS:8001/v1
+      api_key: none
+
+  - model_name: llm-powerhouse-gemma-4-it
+    litellm_params:
+      model: openai/google/gemma-4-E4B-it
+      api_base: http://INTERNAL_ALB_DNS:8000/v1
+      api_key: none
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/DATABASE_URL

@@ -1,0 +1,48 @@
+[project]
+name = "llm-powerhouse"
+version = "0.1.0"
+description = "Self-hosted LLM inference on AWS ECS: vLLM + LiteLLM gateway + Langfuse observability, as Pulumi Python"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "pulumi>=3.0.0,<4.0.0",
+    "pulumi-aws>=6.0.0,<7.0.0",
+    "pulumi-awsx>=2.0.0,<3.0.0",
+    "pulumi-docker>=4.0.0,<5.0.0",
+    "pulumi-random>=4.0.0",
+    "pulumi-command>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "mypy>=1.11",
+    "pre-commit>=3.8",
+    "nbstripout>=0.7",
+]
+
+[tool.setuptools.packages.find]
+include = ["llm_powerhouse*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+# E501 is handled by the formatter; the existing modules use aligned dict
+# literals that the formatter preserves and the linter would otherwise flag.
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+# The Pulumi SDK returns Output[T] from dynamically generated classes, which
+# defeats strict inference. Structural correctness is what we need here.
+disallow_untyped_defs = false
+warn_unused_ignores = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

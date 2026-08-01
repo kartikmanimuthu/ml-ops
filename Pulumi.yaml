@@ -1,0 +1,6 @@
+name: llm-powerhouse
+runtime:
+  name: python
+  options:
+    virtualenv: venv
+description: Self-hosted LLM inference on AWS ECS — vLLM + LiteLLM gateway + Langfuse observability
