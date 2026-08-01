@@ -30,7 +30,7 @@ PATTERNS=(
   '/home/[a-z]'
   # A credential profile baked into a command instead of taken from config.
   # Narrowed to values carrying two or more capitals, which is what real SSO
-  # profile names look like (PLATFORM-ADMIN, ACME-PROD). Without that, this
+  # profile names tend to look like (ACME-PROD, EXAMPLE-ADMIN). Without that, this
   # fires on the `--profile my-profile` placeholders in our own --help text,
   # and a check that flags its own documentation gets switched off.
   '--profile[= ][A-Za-z0-9_-]*[A-Z]{2,}[A-Za-z0-9_-]*'
